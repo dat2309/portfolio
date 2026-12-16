@@ -128,20 +128,12 @@
   background: radial-gradient(ellipse at 80% 25%, #27315a 0%, transparent 59%), var(--color-bg-dark);
 }
 
-.laundry-surface {
-  background: radial-gradient(ellipse at 100% 0%, #2d3963 0%, transparent 75%), var(--color-bg-dark);
-}
-
 .light {
   --color-primary-light: #4338ca;
 }
 
 .light .hero-surface {
   background: radial-gradient(ellipse at 80% 25%, #dde5ff 0%, transparent 65%), var(--color-bg-dark);
-}
-
-.light .laundry-surface {
-  background: radial-gradient(ellipse at 100% 0%, #e0e7ff 0%, transparent 80%), var(--color-bg-dark);
 }
 
 :where(a, button):focus-visible {
