@@ -24,7 +24,7 @@ export function Navbar() {
   const handleNavClick = (href: string) => {
     setIsMobileOpen(false);
     const el = document.querySelector(href);
-    el?.scrollIntoView({ behavior: "smooth" });
+    el?.scrollIntoView();
   };
 
   const toggleTheme = () => setTheme(resolvedTheme === "dark" ? "light" : "dark");
@@ -38,7 +38,7 @@ export function Navbar() {
       >
         {/* Scroll progress bar */}
         <motion.div
-          className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-primary via-secondary to-accent"
+          className="absolute top-0 left-0 h-[2px] w-full bg-primary"
           style={{ scaleX: scrollProgress, transformOrigin: "0%" }}
         />
 
@@ -88,6 +88,7 @@ export function Navbar() {
               className="rounded-lg p-2 text-text-dark-secondary hover:text-text-dark-primary"
               onClick={() => setIsMobileOpen(!isMobileOpen)}
               aria-label="Toggle menu"
+              aria-expanded={isMobileOpen}
             >
               {isMobileOpen ? <FaXmark size={20} /> : <FaBars size={20} />}
             </button>

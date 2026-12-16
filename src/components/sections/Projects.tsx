@@ -1,186 +1,153 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "motion/react";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { useState } from "react";
+import {
+  FaArrowUpRightFromSquare,
+  FaCode,
+  FaGithub,
+  FaLayerGroup,
+  FaMobileScreenButton,
+  FaServer,
+  FaShirt,
+  FaWindowMaximize,
+} from "react-icons/fa6";
 import { projects } from "@/data/projects";
-import { staggerContainer, fadeInUp } from "@/lib/animations";
-import { FaArrowUpRightFromSquare, FaGithub } from "react-icons/fa6";
+import type { Project } from "@/types";
 
-const categories = [
+type Category = "all" | Project["category"];
+
+const categories: { key: Category; label: string }[] = [
   { key: "all", label: "All" },
   { key: "web", label: "Web" },
   { key: "mobile", label: "Mobile" },
   { key: "fullstack", label: "Fullstack" },
 ];
 
-function TiltCard({ children, className }: { children: React.ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
+const categoryIcons = {
+  web: FaWindowMaximize,
+  mobile: FaMobileScreenButton,
+  fullstack: FaLayerGroup,
+};
 
-  const mouseXSpring = useSpring(x, { stiffness: 300, damping: 30 });
-  const mouseYSpring = useSpring(y, { stiffness: 300, damping: 30 });
-
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["6deg", "-6deg"]);
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-6deg", "6deg"]);
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    x.set(px);
-    y.set(py);
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  return (
-    <motion.div
-      ref={ref}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        rotateX,
-        rotateY,
-        transformStyle: "preserve-3d",
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
+const laundryLayers = [
+  { label: "Mobile app", technology: "React Native", icon: FaMobileScreenButton },
+  { label: "Web app", technology: "ReactJS", icon: FaWindowMaximize },
+  { label: "Backend", technology: "NestJS", icon: FaServer },
+];
 
 export function Projects() {
-  const [activeCategory, setActiveCategory] = useState("all");
-
-  const filtered =
-    activeCategory === "all"
-      ? projects
-      : projects.filter((p) => p.category === activeCategory);
+  const [activeCategory, setActiveCategory] = useState<Category>("all");
+  const filtered = activeCategory === "all"
+    ? projects
+    : projects.filter((project) => project.category === activeCategory);
 
   return (
-    <section id="projects" className="relative py-24">
+    <section id="projects" className="py-16 sm:py-24" aria-labelledby="projects-heading">
       <div className="mx-auto max-w-6xl px-6">
-        <SectionHeading title="Projects" subtitle="Some of my recent work" />
-
-        {/* Filter */}
-        <div className="mb-12 flex flex-wrap justify-center gap-3">
-          {categories.map((cat) => (
-            <motion.button
-              key={cat.key}
-              onClick={() => setActiveCategory(cat.key)}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className={`rounded-full px-5 py-2 text-sm font-medium transition-all duration-300 ${
-                activeCategory === cat.key
-                  ? "bg-gradient-to-r from-primary to-secondary text-white shadow-lg shadow-primary/25"
-                  : "border border-white/10 text-text-dark-secondary hover:border-primary/30 hover:text-white"
-              }`}
-            >
-              {cat.label}
-            </motion.button>
-          ))}
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
+          <h2 id="projects-heading" className="font-heading text-4xl font-bold tracking-tight sm:text-5xl">
+            Selected projects
+          </h2>
+          <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-1 rounded-xl border border-white/10 bg-bg-dark-secondary p-1">
+            {categories.map(({ key, label }) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={activeCategory === key}
+                onClick={() => setActiveCategory(key)}
+                className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                  activeCategory === key
+                    ? "bg-primary text-white"
+                    : "text-text-dark-secondary hover:bg-primary/10 hover:text-text-dark-primary"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Project cards */}
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-          style={{ perspective: "1200px" }}
-        >
-          <AnimatePresence mode="popLayout">
-            {filtered.map((project, idx) => (
-              <TiltCard
+        {filtered.length === 0 && (
+          <p role="status" className="rounded-2xl border border-white/10 bg-bg-dark-secondary p-6 text-text-dark-secondary">
+            No projects in this category yet.
+          </p>
+        )}
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((project) => {
+            const isLaundry = project.id === "laundry";
+            const Icon = categoryIcons[project.category];
+
+            return (
+              <article
                 key={project.id}
-                className="group relative overflow-hidden rounded-xl border border-white/5 bg-bg-dark-secondary transition-all duration-300 hover:border-primary/20 hover:shadow-xl hover:shadow-primary/5"
+                className={`overflow-hidden rounded-2xl border border-white/10 bg-bg-dark-secondary ${
+                  isLaundry ? "grid sm:col-span-full md:grid-cols-[1fr_1.05fr]" : "flex flex-col p-6"
+                }`}
               >
-                <motion.div
-                  variants={fadeInUp}
-                  layout
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.4, delay: idx * 0.05 }}
-                >
-                  {/* Image placeholder */}
-                  <div className="relative h-48 overflow-hidden bg-gradient-to-br from-primary/20 via-secondary/10 to-accent/20">
-                    <motion.div
-                      className="absolute inset-0 flex items-center justify-center"
-                      whileHover={{ scale: 1.15, rotate: 5 }}
-                      transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    >
-                      <span className="text-4xl">
-                        {project.category === "mobile" ? "📱" : project.category === "web" ? "🌐" : "💻"}
-                      </span>
-                    </motion.div>
-                    {/* Hover overlay */}
-                    <div className="absolute inset-0 flex items-center justify-center gap-4 bg-bg-dark/80 backdrop-blur-sm opacity-0 transition-all duration-300 group-hover:opacity-100">
-                      {project.liveUrl && (
-                        <motion.a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          whileHover={{ scale: 1.2, rotate: 5 }}
-                          whileTap={{ scale: 0.9 }}
-                          className="rounded-full bg-primary p-3 text-white shadow-lg shadow-primary/30"
-                        >
-                          <FaArrowUpRightFromSquare size={16} />
-                        </motion.a>
-                      )}
-                      {project.githubUrl && (
-                        <motion.a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          whileHover={{ scale: 1.2, rotate: -5 }}
-                          whileTap={{ scale: 0.9 }}
-                          className="rounded-full bg-white/10 p-3 text-white backdrop-blur-sm"
-                        >
-                          <FaGithub size={16} />
-                        </motion.a>
-                      )}
-                    </div>
+                <div className={isLaundry ? "flex flex-col justify-center p-6 sm:p-9" : "flex h-full flex-col"}>
+                  <div className="mb-4 flex items-center gap-3 text-sm font-medium text-text-dark-secondary">
+                    <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary-light">
+                      {isLaundry ? <FaShirt aria-hidden="true" /> : <Icon aria-hidden="true" />}
+                    </span>
+                    {categories.find(({ key }) => key === project.category)?.label}
                     {project.featured && (
-                      <span className="absolute top-3 right-3 rounded-full bg-gradient-to-r from-primary to-secondary px-3 py-1 text-xs font-semibold text-white shadow-lg">
+                      <span className="ml-auto rounded-md bg-primary/10 px-2 py-1 text-xs text-primary-light">
                         Featured
                       </span>
                     )}
                   </div>
-
-                  {/* Content */}
-                  <div className="p-6">
-                    <h3 className="font-[family-name:var(--font-heading)] text-xl font-bold text-text-dark-primary">
-                      {project.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-text-dark-secondary leading-relaxed line-clamp-3">
-                      {project.description}
-                    </p>
-                    <div className="mt-4 flex flex-wrap gap-2">
+                  <h3 className={`font-heading font-bold tracking-tight ${isLaundry ? "text-3xl sm:text-4xl" : "text-xl"}`}>
+                    {project.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-text-dark-secondary sm:text-base">
+                    {project.description}
+                  </p>
+                  {!isLaundry && (
+                    <ul aria-label="Technologies" className="mt-auto flex flex-wrap gap-2 pt-5">
                       {project.techStack.map((tech) => (
-                        <motion.span
-                          key={tech}
-                          whileHover={{ scale: 1.1, y: -2 }}
-                          className="rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs text-primary-light cursor-default transition-colors hover:bg-primary/10"
-                        >
+                        <li key={tech} className="rounded-md border border-white/10 px-2.5 py-1 text-xs text-text-dark-secondary">
                           {tech}
-                        </motion.span>
+                        </li>
                       ))}
+                    </ul>
+                  )}
+                  {(project.liveUrl || project.githubUrl) && (
+                    <div className="mt-4 flex flex-wrap gap-4 text-sm font-medium text-primary-light">
+                      {project.liveUrl && (
+                        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:underline">
+                          <FaArrowUpRightFromSquare aria-hidden="true" /> Live demo
+                        </a>
+                      )}
+                      {project.githubUrl && (
+                        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:underline">
+                          <FaGithub aria-hidden="true" /> Source code
+                        </a>
+                      )}
                     </div>
+                  )}
+                </div>
+
+                {isLaundry && (
+                  <div className="laundry-surface flex flex-col justify-center border-t border-white/10 p-6 sm:p-9 md:border-l md:border-t-0">
+                    <p className="mb-4 flex items-center gap-2 font-mono text-xs text-primary-light">
+                      <FaCode aria-hidden="true" /> Technology stack
+                    </p>
+                    <ul className="grid gap-2.5">
+                      {laundryLayers.map(({ label, technology, icon: LayerIcon }) => (
+                        <li key={technology} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-white/10 bg-bg-dark-secondary px-4 py-3 text-sm">
+                          <LayerIcon className="shrink-0 text-primary-light" aria-hidden="true" />
+                          <span className="text-text-dark-secondary">{label}</span>
+                          <span className="ml-auto font-semibold">{technology}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                </motion.div>
-              </TiltCard>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+                )}
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
