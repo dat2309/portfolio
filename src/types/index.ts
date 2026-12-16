@@ -12,7 +12,6 @@ export interface Profile {
   email: string;
   location: string;
   socialLinks: SocialLink[];
-  funFacts: { label: string; value: string }[];
 }
 
 export interface Skill {

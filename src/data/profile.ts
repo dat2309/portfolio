@@ -6,8 +6,8 @@ export const profile: Profile = {
   subtitle:
     "Fullstack Developer passionate about clean architecture, performance optimization, and delivering business-driven solutions",
   bio: [
-    "At OneMedic, I build digital health features across React and Next.js web apps, React Native mobile apps, and NestJS services. I use Prisma and PostgreSQL on the backend and work with FHIR for healthcare data exchange.",
-    "I started out building native Android apps in Java and Kotlin. My fullstack work also includes real-time features with Socket.IO, event-driven services with Kafka, and gRPC APIs.",
+    "I’m a fullstack and mobile developer based in Ho Chi Minh City. I started by building native Android apps with Java and Kotlin, then moved into web and cross-platform mobile development with React and React Native.",
+    "I enjoy building features end to end, from the screens people use to the NestJS services and APIs behind them. I care about keeping code maintainable and making apps feel responsive, especially when several screens need to stay in sync.",
   ],
   email: "thedatnguyen20@gmail.com",
   location: "Ho Chi Minh City, Vietnam",
@@ -27,11 +27,5 @@ export const profile: Profile = {
       url: "mailto:thedatnguyen20@gmail.com",
       icon: "FaEnvelope",
     },
-  ],
-  funFacts: [
-    { label: "Years Experience", value: "3+" },
-    { label: "Projects Completed", value: "10+" },
-    { label: "Technologies", value: "15+" },
-    { label: "Coffee / Day", value: "4" },
   ],
 };
