@@ -3,7 +3,6 @@ import type { Skill } from "@/types";
 export const skills: Skill[] = [
   // Frontend
   { name: "ReactJS", icon: "FaReact", category: "frontend", proficiency: 75, color: "#61dafb" },
-  { name: "React Native", icon: "TbBrandReactNative", category: "frontend", proficiency: 70, color: "#61dafb" },
   { name: "TypeScript", icon: "SiTypescript", category: "frontend", proficiency: 70, color: "#3178c6" },
   { name: "Next.js", icon: "SiNextdotjs", category: "frontend", proficiency: 55, color: "#ffffff" },
 
@@ -15,6 +14,7 @@ export const skills: Skill[] = [
   { name: "Socket.IO", icon: "SiSocketdotio", category: "backend", proficiency: 60, color: "#010101" },
 
   // Mobile
+  { name: "React Native", icon: "TbBrandReactNative", category: "mobile", proficiency: 70, color: "#61dafb" },
   { name: "Android", icon: "FaAndroid", category: "mobile", proficiency: 68, color: "#3ddc84" },
   { name: "Kotlin", icon: "SiKotlin", category: "mobile", proficiency: 60, color: "#7f52ff" },
   { name: "Firebase", icon: "SiFirebase", category: "mobile", proficiency: 60, color: "#ffca28" },

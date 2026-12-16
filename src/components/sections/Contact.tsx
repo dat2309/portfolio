@@ -3,7 +3,7 @@
 import { motion } from "motion/react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { profile } from "@/data/profile";
-import { staggerContainer, slideInLeft, slideInRight, fadeInUp } from "@/lib/animations";
+import { staggerContainer, fadeInUp } from "@/lib/animations";
 import { FaEnvelope, FaLocationDot, FaGithub, FaLinkedin, FaPhone } from "react-icons/fa6";
 import { GradientButton } from "@/components/ui/GradientButton";
 
@@ -59,7 +59,7 @@ export function Contact() {
                 <FaEnvelope size={22} />
               </div>
               <span className="text-xs text-text-dark-secondary">Email</span>
-              <span className="text-sm font-medium text-text-dark-primary">{profile.email}</span>
+              <span className="max-w-full text-sm font-medium break-all text-text-dark-primary">{profile.email}</span>
             </motion.a>
 
             <motion.a

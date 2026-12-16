@@ -23,6 +23,10 @@ const categories: { key: Category; label: string }[] = [
   { key: "fullstack", label: "Fullstack" },
 ];
 
+const availableFilters = categories.filter(({ key }) =>
+  key === "all" || projects.some((project) => project.category === key),
+);
+
 const categoryIcons = {
   web: FaWindowMaximize,
   mobile: FaMobileScreenButton,
@@ -49,7 +53,7 @@ export function Projects() {
             Selected projects
           </h2>
           <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-1 rounded-xl border border-white/10 bg-bg-dark-secondary p-1">
-            {categories.map(({ key, label }) => (
+            {availableFilters.map(({ key, label }) => (
               <button
                 key={key}
                 type="button"

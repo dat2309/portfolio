@@ -49,10 +49,12 @@ export function Skills() {
         <SectionHeading title="Skills & Tech" subtitle="Technologies I work with" />
 
         {/* Category filter */}
-        <div className="mb-12 flex flex-wrap justify-center gap-3">
+        <div role="group" aria-label="Filter skills" className="mb-12 flex flex-wrap justify-center gap-3">
           {skillCategories.map((cat) => (
             <button
               key={cat.key}
+              type="button"
+              aria-pressed={activeCategory === cat.key}
               onClick={() => setActiveCategory(cat.key)}
               className={`rounded-full px-5 py-2 text-sm font-medium transition-all duration-300 ${
                 activeCategory === cat.key

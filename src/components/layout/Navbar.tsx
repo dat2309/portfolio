@@ -17,15 +17,17 @@ export function Navbar() {
   useEffect(() => {
     setMounted(true);
     const handler = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handler);
-    return () => window.removeEventListener("scroll", handler);
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMobileOpen(false);
+    };
+    handler();
+    window.addEventListener("scroll", handler, { passive: true });
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      window.removeEventListener("scroll", handler);
+      window.removeEventListener("keydown", closeOnEscape);
+    };
   }, []);
-
-  const handleNavClick = (href: string) => {
-    setIsMobileOpen(false);
-    const el = document.querySelector(href);
-    el?.scrollIntoView();
-  };
 
   const toggleTheme = () => setTheme(resolvedTheme === "dark" ? "light" : "dark");
 
@@ -54,13 +56,13 @@ export function Navbar() {
           {/* Desktop nav */}
           <div className="hidden items-center gap-8 md:flex">
             {navItems.map((item) => (
-              <button
+              <a
                 key={item.href}
-                onClick={() => handleNavClick(item.href)}
+                href={item.href}
                 className="text-sm text-text-dark-secondary transition-colors hover:text-text-dark-primary"
               >
                 {item.label}
-              </button>
+              </a>
             ))}
             {mounted && (
               <button
@@ -107,16 +109,17 @@ export function Navbar() {
             className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 bg-bg-dark/95 backdrop-blur-xl md:hidden"
           >
             {navItems.map((item, i) => (
-              <motion.button
+              <motion.a
                 key={item.href}
+                href={item.href}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
-                onClick={() => handleNavClick(item.href)}
+                onClick={() => setIsMobileOpen(false)}
                 className="text-2xl font-semibold text-text-dark-primary hover:text-primary transition-colors"
               >
                 {item.label}
-              </motion.button>
+              </motion.a>
             ))}
           </motion.div>
         )}

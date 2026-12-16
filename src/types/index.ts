@@ -11,8 +11,6 @@ export interface Profile {
   bio: string[];
   email: string;
   location: string;
-  avatarUrl: string;
-  resumeUrl?: string;
   socialLinks: SocialLink[];
   funFacts: { label: string; value: string }[];
 }
@@ -29,7 +27,6 @@ export interface Project {
   id: string;
   title: string;
   description: string;
-  imageUrl?: string;
   techStack: string[];
   liveUrl?: string;
   githubUrl?: string;

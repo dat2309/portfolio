@@ -6,17 +6,15 @@ export const profile: Profile = {
   subtitle:
     "Fullstack Developer passionate about clean architecture, performance optimization, and delivering business-driven solutions",
   bio: [
-    "Fullstack Developer with strong experience in building scalable web and mobile applications using ReactJS, React Native, and NestJS. Hands-on experience with real-time systems, event-driven architectures (Kafka), and high-performance APIs (gRPC).",
-    "Passionate about clean architecture, performance optimization, and delivering business-driven solutions. Transitioned from native Android (Java/Kotlin) to modern full-stack development, bringing a holistic approach to every project.",
+    "At OneMedic, I build digital health features across React and Next.js web apps, React Native mobile apps, and NestJS services. I use Prisma and PostgreSQL on the backend and work with FHIR for healthcare data exchange.",
+    "I started out building native Android apps in Java and Kotlin. My fullstack work also includes real-time features with Socket.IO, event-driven services with Kafka, and gRPC APIs.",
   ],
   email: "thedatnguyen20@gmail.com",
   location: "Ho Chi Minh City, Vietnam",
-  avatarUrl: "/images/profile.jpg",
-  resumeUrl: "/resume.pdf",
   socialLinks: [
     {
       name: "GitHub",
-      url: "https://github.com/nguyenthedat",
+      url: "https://github.com/dat2309",
       icon: "FaGithub",
     },
     {
