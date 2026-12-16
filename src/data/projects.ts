@@ -14,7 +14,7 @@ export const projects: Project[] = [
     id: "laundry",
     title: "Laundry Systerm",
     description:
-      "A laundry service platform with a React Native mobile app, a ReactJS web app, and a shared NestJS backend.",
+      "A laundry operations platform with a ReactJS admin dashboard for managing customers, orders, inventory, and payments. A React Native app helps delivery staff manage pickups and drop-offs, while shared NestJS services sync order status in real time and support operational reporting.",
     techStack: ["React Native", "ReactJS", "NestJS"],
     featured: true,
     category: "fullstack",
