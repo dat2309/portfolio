@@ -3,7 +3,7 @@ import type { Project } from "@/types";
 export const projects: Project[] = [
   {
     id: "laundry",
-    title: "Laundry Fullstack",
+    title: "Laundry Systerm",
     description:
       "A laundry service platform that brings a mobile app and a web app together through a shared backend.",
     techStack: ["React Native", "ReactJS", "NestJS"],
