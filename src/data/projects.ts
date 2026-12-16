@@ -2,6 +2,15 @@ import type { Project } from "@/types";
 
 export const projects: Project[] = [
   {
+    id: "onemedic",
+    title: "OneMedic Digital Health Applications",
+    description:
+      "Contributed to MedicHIMS Web for clinic teams, MedicDR for care providers, and MedicPHR for patients and families. Also worked on shared backend services and FHIR-based healthcare data exchange.",
+    techStack: ["ReactJS", "Next.js", "React Native", "NestJS", "REST APIs", "Prisma", "PostgreSQL", "FHIR"],
+    featured: true,
+    category: "fullstack",
+  },
+  {
     id: "laundry",
     title: "Laundry Systerm",
     description:
@@ -9,6 +18,16 @@ export const projects: Project[] = [
     techStack: ["React Native", "ReactJS", "NestJS"],
     featured: true,
     category: "fullstack",
+  },
+  {
+    id: "macloadly",
+    title: "MacLoadly",
+    description:
+      "A personal macOS app for signing, installing, and renewing iOS IPA packages on iPhone and iPad over USB or Wi-Fi. Its menu bar dashboard tracks installed apps and provisioning expiry.",
+    techStack: ["Swift", "SwiftUI", "macOS", "Bonjour"],
+    githubUrl: "https://github.com/dat2309/MacLoadly",
+    featured: true,
+    category: "desktop",
   },
   {
     id: "1",

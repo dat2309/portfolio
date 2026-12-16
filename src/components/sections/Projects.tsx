@@ -4,6 +4,7 @@ import { useState } from "react";
 import {
   FaArrowUpRightFromSquare,
   FaCode,
+  FaDesktop,
   FaGithub,
   FaLayerGroup,
   FaMobileScreenButton,
@@ -20,6 +21,7 @@ const categories: { key: Category; label: string }[] = [
   { key: "all", label: "All" },
   { key: "web", label: "Web" },
   { key: "mobile", label: "Mobile" },
+  { key: "desktop", label: "Desktop" },
   { key: "fullstack", label: "Fullstack" },
 ];
 
@@ -30,6 +32,7 @@ const availableFilters = categories.filter(({ key }) =>
 const categoryIcons = {
   web: FaWindowMaximize,
   mobile: FaMobileScreenButton,
+  desktop: FaDesktop,
   fullstack: FaLayerGroup,
 };
 
@@ -80,13 +83,16 @@ export function Projects() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((project) => {
             const isLaundry = project.id === "laundry";
+            const isOneMedic = project.id === "onemedic";
             const Icon = categoryIcons[project.category];
 
             return (
               <article
                 key={project.id}
                 className={`overflow-hidden rounded-2xl border border-white/10 bg-bg-dark-secondary ${
-                  isLaundry ? "grid sm:col-span-full md:grid-cols-[1fr_1.05fr]" : "flex flex-col p-6"
+                  isLaundry
+                    ? "grid sm:col-span-full md:grid-cols-[1fr_1.05fr]"
+                    : isOneMedic ? "flex flex-col p-6 sm:col-span-full sm:p-9" : "flex flex-col p-6"
                 }`}
               >
                 <div className={isLaundry ? "flex flex-col justify-center p-6 sm:p-9" : "flex h-full flex-col"}>
@@ -101,7 +107,7 @@ export function Projects() {
                       </span>
                     )}
                   </div>
-                  <h3 className={`font-heading font-bold tracking-tight ${isLaundry ? "text-3xl sm:text-4xl" : "text-xl"}`}>
+                  <h3 className={`font-heading font-bold tracking-tight ${isLaundry || isOneMedic ? "text-3xl sm:text-4xl" : "text-xl"}`}>
                     {project.title}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-text-dark-secondary sm:text-base">

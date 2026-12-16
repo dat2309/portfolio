@@ -30,7 +30,7 @@ export interface Project {
   liveUrl?: string;
   githubUrl?: string;
   featured: boolean;
-  category: "web" | "mobile" | "fullstack";
+  category: "web" | "mobile" | "desktop" | "fullstack";
 }
 
 export interface Experience {
