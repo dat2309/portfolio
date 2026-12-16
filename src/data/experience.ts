@@ -2,11 +2,24 @@ import type { Experience } from "@/types";
 
 export const experiences: Experience[] = [
   {
+    id: "3",
+    company: "OneMedic",
+    role: "Developer (ReactJS | React Native | NestJS)",
+    startDate: "May 2026",
+    endDate: null,
+    description: [
+      "Develop digital health features for web applications with ReactJS and Next.js and for mobile applications with React Native.",
+      "Build REST APIs with NestJS and use Prisma to access PostgreSQL.",
+      "Work with FHIR to support healthcare data interoperability.",
+    ],
+    techStack: ["ReactJS", "Next.js", "React Native", "NestJS", "REST APIs", "Prisma", "PostgreSQL", "FHIR"],
+  },
+  {
     id: "1",
     company: "Ohq",
     role: "Developer (ReactJS | React Native | NestJS)",
     startDate: "Sep 2024",
-    endDate: null,
+    endDate: "May 2026",
     description: [
       "Developed and maintained React.js web applications and React Native mobile apps, ensuring smooth cross-platform performance and modern UI/UX",
       "Built and integrated NestJS backend services, implementing RESTful APIs, gRPC for high-performance inter-service communication, and Kafka for event-driven architecture",
